@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MediCore | Patient Records</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="logo">
+      <span class="logo-icon">✚</span>
+      <span class="logo-text">MediCore</span>
+    </div>
+    <nav class="nav">
+      <a href="index.html" class="nav-link">
+        <span class="nav-icon">🏠</span> Dashboard
+      </a>
+      <a href="register.html" class="nav-link">
+        <span class="nav-icon">➕</span> Register Patient
+      </a>
+      <a href="records.html" class="nav-link active">
+        <span class="nav-icon">📋</span> Patient Records
+      </a>
+    </nav>
+    <div class="sidebar-footer"><p>MediCore v1.0</p></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 class="page-title">Patient Records</h1>
+        <p class="page-sub">Search, view and manage all registered patients</p>
+      </div>
+      <a href="register.html" class="btn-primary">+ New Patient</a>
+    </header>
+
+    <!-- Search & Filter -->
+    <div class="search-bar-wrap">
+      <input type="text" id="searchInput" placeholder="🔍  Search by name, condition, blood group..." oninput="filterPatients()" />
+      <select id="statusFilter" onchange="filterPatients()">
+        <option value="">All Statuses</option>
+        <option>Stable</option>
+        <option>Critical</option>
+        <option>Under Observation</option>
+        <option>Discharged</option>
+      </select>
+    </div>
+
+    <!-- Table -->
+    <section class="card">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th><th>Name</th><th>Age</th><th>Gender</th>
+              <th>Blood</th><th>Condition</th><th>Doctor</th><th>Status</th><th>Date</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="recordsTableBody">
+            <tr><td colspan="10" class="empty-row">No patients found. <a href="register.html">Register one →</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Patient Detail Modal -->
+    <div class="modal-overlay hidden" id="modalOverlay" onclick="closeModal()">
+      <div class="modal" onclick="event.stopPropagation()">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <h2 class="modal-title">Patient Details</h2>
+        <div id="modalContent" class="modal-body"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/records.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MediCore | Hospital Management System</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo">
+      <span class="logo-icon">✚</span>
+      <span class="logo-text">MediCore</span>
+    </div>
+    <nav class="nav">
+      <a href="index.html" class="nav-link active">
+        <span class="nav-icon">🏠</span> Dashboard
+      </a>
+      <a href="register.html" class="nav-link">
+        <span class="nav-icon">➕</span> Register Patient
+      </a>
+      <a href="records.html" class="nav-link">
+        <span class="nav-icon">📋</span> Patient Records
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <p>MediCore v1.0</p>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-sub">Welcome back, Admin</p>
+      </div>
+      <div class="topbar-date" id="topbarDate"></div>
+    </header>
+
+    <!-- STATS -->
+    <section class="stats-grid">
+      <div class="stat-card" style="--accent:#2dd4bf">
+        <div class="stat-icon">🧑‍⚕️</div>
+        <div>
+          <div class="stat-value" id="totalPatients">0</div>
+          <div class="stat-label">Total Patients</div>
+        </div>
+      </div>
+      <div class="stat-card" style="--accent:#818cf8">
+        <div class="stat-icon">🆕</div>
+        <div>
+          <div class="stat-value" id="todayPatients">0</div>
+          <div class="stat-label">Registered Today</div>
+        </div>
+      </div>
+      <div class="stat-card" style="--accent:#fb923c">
+        <div class="stat-icon">🩸</div>
+        <div>
+          <div class="stat-value" id="criticalCount">0</div>
+          <div class="stat-label">Critical Cases</div>
+        </div>
+      </div>
+      <div class="stat-card" style="--accent:#4ade80">
+        <div class="stat-icon">✅</div>
+        <div>
+          <div class="stat-value" id="stableCount">0</div>
+          <div class="stat-label">Stable Patients</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECENT PATIENTS TABLE -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Recent Registrations</h2>
+        <a href="register.html" class="btn-primary">+ New Patient</a>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th><th>Name</th><th>Age</th><th>Gender</th><th>Blood</th><th>Status</th><th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="dashboardTableBody">
+            <tr><td colspan="7" class="empty-row">No patients registered yet. <a href="register.html">Add one →</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
